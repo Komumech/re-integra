@@ -11,16 +11,16 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <!--
   IMAGES TO REPLACE
-  Hero, join and first menu photo use --img-event; the second menu photo uses --img-group.
-  The reach section uses https://integra.ng/img29.avif.
+  Hero and first menu photo use --img-event; the second menu photo uses --img-group.
   Product cards and member testimonials use local files.
 -->
+<link rel="preload" as="image" href="hero.webp" fetchpriority="high">
 <link rel="stylesheet" href="integra-coop.css">
 </head>
 <body>
 
 <header class="top">
-  <a class="brand" href="#" data-go="hero" aria-label="INTEGRA CO-OP home"><img src="integra-lockup-reversed-white-figure.png" alt="" aria-hidden="true"></a>
+  <a class="brand" href="index.html" aria-label="INTEGRA CO-OP home"><img src="logo-light.webp" alt="" aria-hidden="true"></a>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
 </header>
 <nav class="dots" id="dots" aria-label="Sections"></nav>
@@ -32,12 +32,12 @@
     <div class="m-cards">
       <a class="m-card m-it" href="#" data-go="stories"><i class="cover" style="background-image:var(--img-event)"></i><span>Meet The Community</span></a>
       <a class="m-card m-it" href="#" data-go="belief"><i class="cover" style="background-image:var(--img-group)"></i><span>How INTEGRA Works</span></a>
-      <a class="m-card m-it" href="#" data-go="app"><img src="invest1.jpg" alt="Loan illustration" style="vertical-align: top;"><span>The INTEGRA App</span></a>
+      <a class="m-card m-it" href="#" data-go="app"><img src="invest1.webp" alt="Loan illustration" loading="lazy" decoding="async" style="vertical-align: top;"><span>The INTEGRA App</span></a>
     </div>
     <div class="m-cols">
       <div><h4 class="m-it">Explore</h4>
-        <a class="m-it" href="#" data-go="hero">Home</a><a class="m-it" href="#" data-go="reach">About Us</a><a class="m-it" href="#" data-go="paths">Products</a>
-        <a class="m-it" href="#" data-go="pillars">Community</a><a class="m-it" href="https://integra.ng/blog.html" target="_blank" rel="noopener">Blog</a><a class="m-it" href="contact.html">Contact</a></div>
+        <a class="m-it" href="index.html">Home</a><a class="m-it" href="about.html">About Us</a><a class="m-it" href="services.html">Products</a>
+        <a class="m-it" href="#pillars" data-go="pillars">Community</a><a class="m-it" href="https://integra.ng/blog.html" target="_blank" rel="noopener">Blog</a><a class="m-it" href="contact.html">Contact</a></div>
       <div><h4 class="m-it">Get started</h4>
         <button class="m-it join-integra" type="button">Join INTEGRA</button>
         <h4 class="m-it" style="margin-top:14px">Follow</h4>
@@ -88,7 +88,7 @@
 <!-- 3 REACH: image grows from the centre -->
 <section id="reach" class="sec">
   <div class="pin">
-    <div class="reach-img" id="reachImg"><i class="cover" id="reachBg" style="background-image:url(https://integra.ng/img29.avif)"></i><div class="veil" id="veil"></div></div>
+    <div class="reach-img" id="reachImg"><i class="cover" id="reachBg" style="background-image:url(img29-optimized.webp)"></i><div class="veil" id="veil"></div></div>
     <div class="reach-copy" id="reachCopy"><h2>Building for collective wealth creation.</h2><p class="lede">Members save, access credit and build financial opportunities together.</p></div>
     <div class="stats4">
       <div class="stat"><strong data-count="25" data-pre="₦" data-suf="B+">₦25B+</strong><span>In member savings targeted by 2030</span></div>
@@ -104,10 +104,10 @@
   <div class="pin">
     <div class="paths-head"><h2>Choose your path to wealth.</h2><p class="lede">INTEGRA lets you set a financial goal and empowers you towards it.</p></div>
     <div class="track" id="track">
-      <a class="pcard join-integra" href="#join"><img src="savings.jpg" alt=""><div><h3>Automated goal savings</h3><p>Save on your schedule, set a target and build your balance. Members can also save together and earn membership dividends.</p><b>Start saving</b></div></a>
-      <a class="pcard join-integra" href="#join"><img src="loans.jpg" alt=""><div><h3>Low-interest loans</h3><p>Access peer-to-peer loans for business, personal needs or emergencies, with repayment plans that fit your cash flow.</p><b>Get a loan</b></div></a>
-      <a class="pcard join-integra" href="#join"><img src="invest.jpg" alt=""><div><h3>Pooled investments</h3><p>Join member opportunities in business, sustainable ventures and financial instruments.</p><b>Start investing</b></div></a>
-      <a class="pcard join-integra" href="#join"><img src="advisory.jpg" alt=""><div><h3>Financial advisory</h3><p>Get expert advice and practical workshops to help you build lasting wealth.</p><b>Book a session</b></div></a>
+      <a class="pcard join-integra" href="#join"><img src="savings.webp" alt="" loading="lazy" decoding="async"><div><h3>Automated goal savings</h3><p>Save on your schedule, set a target and build your balance. Members can also save together and earn membership dividends.</p><b>Start saving</b></div></a>
+      <a class="pcard join-integra" href="#join"><img src="loans.webp" alt="" loading="lazy" decoding="async"><div><h3>Low-interest loans</h3><p>Access peer-to-peer loans for business, personal needs or emergencies, with repayment plans that fit your cash flow.</p><b>Get a loan</b></div></a>
+      <a class="pcard join-integra" href="#join"><img src="invest.webp" alt="" loading="lazy" decoding="async"><div><h3>Pooled investments</h3><p>Join member opportunities in business, sustainable ventures and financial instruments.</p><b>Start investing</b></div></a>
+      <a class="pcard join-integra" href="#join"><img src="advisory.webp" alt="" loading="lazy" decoding="async"><div><h3>Financial advisory</h3><p>Get expert advice and practical workshops to help you build lasting wealth.</p><b>Book a session</b></div></a>
     </div>
   </div>
 </section>
@@ -124,11 +124,11 @@
     </div>
     <div class="phone-wrap" id="phoneWrap"><div class="phone"><div class="screens">
       <!-- Replace each src="" below with your app mockup image -->
-      <div class="screen"><img src="save.jpg" alt="Savings app screen"></div>
-      <div class="screen"><img src="loan.jpg" alt="Loans app screen"></div>
-      <div class="screen"><img src="invest1.jpg" alt="Invest app screen"></div>
-      <div class="screen"><img src="education.jpg" alt="Financial education app screen"></div>
-      <div class="screen"><img src="Ajo.jpg" alt="Ajo money circles app screen"></div>
+      <div class="screen"><img src="save.webp" alt="Savings app screen" loading="lazy" decoding="async"></div>
+      <div class="screen"><img src="loan.webp" alt="Loans app screen" loading="lazy" decoding="async"></div>
+      <div class="screen"><img src="invest1.webp" alt="Invest app screen" loading="lazy" decoding="async"></div>
+      <div class="screen"><img src="education.webp" alt="Financial education app screen" loading="lazy" decoding="async"></div>
+      <div class="screen"><img src="ajo.webp" alt="Ajo money circles app screen" loading="lazy" decoding="async"></div>
     </div></div></div>
     <div class="app-detail" id="appText">
       <div class="copy app-descriptions">
@@ -162,7 +162,7 @@
     </div>
   </div>
 
-  <div class="wide" data-par=".04"><i data-par="-.1" style="background-image:url('3rd image.jpg')" ></i></div>
+  <div class="wide" data-par=".04"><i data-par="-.1" style="background-image:url('community.webp')" ></i></div>
 </section>
 
 <!-- 7 STORIES -->
@@ -177,7 +177,7 @@
     </div>
     <div class="cards3" id="storiesTrack">
       <div class="scard">
-        <video data-src="vid%20(1).mp4" poster="testimonial-1.jpg" preload="none" playsinline aria-label="Beloved's video"></video>
+        <video data-src="vid%20(1).mp4" poster="testimonial-1.webp" preload="none" playsinline aria-label="Beloved's video"></video>
         <button class="story-play" type="button" aria-label="Play Beloved's video">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path class="story-icon-play" d="M8 5v14l11-7z"></path><g class="story-icon-pause"><path d="M7 5h4v14H7zM14 5h4v14h-4z"></path></g></svg>
         </button>
@@ -185,7 +185,7 @@
         <div><p>“It has helped me develop a consistent saving habit, even during challenging months.”</p><span>Beloved</span></div>
       </div>
       <div class="scard">
-        <video data-src="vid%20(5).mp4" poster="testimonial-2.jpg" preload="none" playsinline aria-label="Christopher's video"></video>
+        <video data-src="vid%20(5).mp4" poster="testimonial-2.webp" preload="none" playsinline aria-label="Christopher's video"></video>
         <button class="story-play" type="button" aria-label="Play Christopher's video">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path class="story-icon-play" d="M8 5v14l11-7z"></path><g class="story-icon-pause"><path d="M7 5h4v14H7zM14 5h4v14h-4z"></path></g></svg>
         </button>
@@ -193,7 +193,7 @@
         <div><p>“I’ve seen real improvement in my mindset, finances, and daily decision-making.”</p><span>Christopher</span></div>
       </div>
       <div class="scard">
-        <video data-src="vid%20(3).mp4" poster="testimonial-3.jpg" preload="none" playsinline aria-label="Glory's video"></video>
+        <video data-src="vid%20(3).mp4" poster="testimonial-3.webp" preload="none" playsinline aria-label="Glory's video"></video>
         <button class="story-play" type="button" aria-label="Play Glory's video">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path class="story-icon-play" d="M8 5v14l11-7z"></path><g class="story-icon-pause"><path d="M7 5h4v14H7zM14 5h4v14h-4z"></path></g></svg>
         </button>
@@ -202,12 +202,12 @@
       </div>
 
       <div class="scard">
-        <video data-src="vid%20(6).mp4" poster="testimonial-6.jpg" preload="none" playsinline aria-label="Kene's video"></video>
+        <video data-src="vid%20(6).mp4" poster="testimonial-6.webp" preload="none" playsinline aria-label="Kene's video"></video>
         <button class="story-play" type="button" aria-label="Play Kene's video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="story-icon-play" d="M8 5v14l11-7z"></path><g class="story-icon-pause"><path d="M7 5h4v14H7zM14 5h4v14h-4z"></path></g></svg></button>
         <span class="story-video-status" role="status" aria-live="polite"></span><div><p>It gave me the structure to save consistently and grew my financial intelligence in nine months.</p><span>Kene</span></div>
       </div>
       <div class="scard">
-        <video data-src="vid%20(7).mp4" poster="testimonial-7.jpg" preload="none" playsinline aria-label="Glory's video"></video>
+        <video data-src="vid%20(7).mp4" poster="testimonial-7.webp" preload="none" playsinline aria-label="Glory's video"></video>
         <button class="story-play" type="button" aria-label="Play Glory's video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="story-icon-play" d="M8 5v14l11-7z"></path><g class="story-icon-pause"><path d="M7 5h4v14H7zM14 5h4v14h-4z"></path></g></svg></button>
         <span class="story-video-status" role="status" aria-live="polite"></span><div><p>The community here holds me accountable and helps grow my savings.</p><span>Omuwa</span></div>
       </div>
@@ -230,7 +230,7 @@
 <section id="join" class="sec top-round">
   <h2 data-par="-.05">Join the financial ecosystem powered by community.</h2>
   <p class="lede" data-par="-.03">Download the INTEGRA app to start saving, explore member services and build wealth together.</p>
-  <div class="join-img" data-par=".06"><i class="cover" data-par="-.12" style="background-image:url(https://integra.ng/img30.webp)"></i></div>
+  <div class="join-img" data-par=".06"><i class="cover" data-par="-.12" style="background-image:url(img30-optimized.webp)"></i></div>
   <div class="btns">
     <button class="btn btn-light join-integra" type="button"><img class="play-icon" src="play-store.svg" alt="" aria-hidden="true"><img class="apple-icon" src="apple-store.svg" alt="" aria-hidden="true">Join INTEGRA</button>
   </div>
@@ -238,9 +238,9 @@
 
 <footer>
   <div class="f-grid">
-    <div><a class="brand" href="#" data-go="hero"><img src="integra-lockup-white.png" alt="INTEGRA"></a><p>Build Wealth. Grow Together.</p></div>
-    <div><h4>Help and services</h4><a href="https://integra.ng/about.html" target="_blank" rel="noopener">How does it work</a><a href="https://integra.ng/faq.html" target="_blank" rel="noopener">FAQs</a><a href="contact.html">Contact</a></div>
-    <div><h4>Explore</h4><a href="https://integra.ng/blog.html" target="_blank" rel="noopener">Blog</a><a href="#" data-go="paths">Products</a><a href="#" data-go="app">The App</a><a href="#" data-go="pillars">Community</a></div>
+    <div><a class="brand" href="index.html"><img src="logo-white.webp" alt="INTEGRA"></a><p>Build Wealth. Grow Together.</p></div>
+    <div><h4>Help and services</h4><a href="about.html">How does it work</a><a href="faq.html">FAQs</a><a href="contact.html">Contact</a></div>
+    <div><h4>Explore</h4><a href="https://integra.ng/blog.html" target="_blank" rel="noopener">Blog</a><a href="services.html">Products</a><a href="#app" data-go="app">The App</a><a href="#pillars" data-go="pillars">Community</a></div>
     <div><h4>Connect with us</h4><a href="mailto:support@integra.ng">support@integra.ng</a><a href="tel:+2349015376307">+234 901 537 6307</a><p class="f-address">5, Kwaji Close, Maitama, FCT-Abuja, Nigeria</p></div>
     <div>
       <h4>Follow</h4>

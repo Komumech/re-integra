@@ -1,0 +1,138 @@
+/* About page: extra styles only. Everything else comes from integra-coop.css */
+
+/* hero copy eases in on load */
+@keyframes aboutRise {
+  from { opacity: 0; transform: translate3d(0, 38px, 0); }
+  to { opacity: 1; transform: none; }
+}
+.hero-copy > * {
+  animation: aboutRise 1.1s var(--ease) both;
+}
+.hero-copy > .lede { animation-delay: 0.12s; }
+.hero-copy > .btns { animation-delay: 0.24s; }
+#hero .hero-photo i { background-position: center 45%; }
+
+/* sections slide over the one before, like the homepage */
+#vision {
+  margin-top: calc(-1 * clamp(20px, 2.6vw, 36px));
+}
+
+/* ---------- our story ---------- */
+#story {
+  height: 300svh;
+  background: #1a2a6c;
+  color: #eef1f3;
+}
+.story-wrap {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 6vw, 100px);
+  align-items: center;
+  padding: var(--head) var(--gx) clamp(28px, 6svh, 60px);
+}
+.story-copy h2 {
+  margin-bottom: clamp(1rem, 3svh, 1.8rem);
+}
+.story-text p {
+  font-size: clamp(1.2rem, min(1.55vw, 3svh), 1.45rem);
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  max-width: 28em;
+}
+.story-text p + p {
+  margin-top: clamp(0.8rem, 2.2svh, 1.3rem);
+}
+.story-text p > span {
+  opacity: 0.18;
+}
+.story-img {
+  position: relative;
+  justify-self: end;
+  height: min(74svh, 640px);
+  aspect-ratio: 4 / 5;
+  max-width: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #23252d;
+  clip-path: inset(12% 10% 12% 10% round 28px);
+  will-change: clip-path;
+}
+.story-img i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -8%;
+  height: 116%;
+  will-change: transform;
+}
+
+/* ---------- vision + mission ---------- */
+#vision {
+  height: 340svh;
+  background: var(--black);
+  color: #fff;
+}
+.vm-grid {
+  position: absolute;
+  left: var(--gx);
+  right: var(--gx);
+  bottom: clamp(30px, 8svh, 86px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 72px);
+}
+.vm-item {
+  border-top: 1px solid rgba(255, 255, 255, 0.45);
+  padding-top: clamp(0.7rem, 2svh, 1.2rem);
+  opacity: 0;
+}
+.vm-item h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sky);
+  margin-bottom: 0.7rem;
+}
+.vm-item p {
+  font-size: clamp(1.08rem, min(1.65vw, 3.1svh), 1.5rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  max-width: 26em;
+}
+
+/* ---------- small / portrait ---------- */
+@media (max-aspect-ratio: 6/5), (max-width: 780px) {
+  #story { height: auto; }
+  #story > .pin {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+  .story-wrap {
+    height: auto;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: calc(var(--head) + 24px) var(--gx) clamp(60px, 10svh, 100px);
+  }
+  .story-img {
+    justify-self: stretch;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    max-height: 70svh;
+  }
+  .vm-grid {
+    grid-template-columns: 1fr;
+    gap: clamp(14px, 3svh, 26px);
+    bottom: clamp(24px, 5svh, 56px);
+  }
+  .vm-item p {
+    font-size: clamp(1rem, 2.3svh, 1.15rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > * { animation: none; }
+}

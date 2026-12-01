@@ -59,6 +59,7 @@
   /* ---- section links go to the home page ---- */
   $$("[data-go]").forEach(function (a) {
     a.addEventListener("click", function (e) {
+      if (a.getAttribute("href") !== "#") return;
       e.preventDefault();
       window.location.href = "index.html#" + a.dataset.go;
     });

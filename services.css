@@ -1,0 +1,214 @@
+/* Products page: extra styles only. Everything else comes from integra-coop.css */
+:root { --r: clamp(20px, 2.6vw, 36px); }
+
+@keyframes svcRise {
+  from { opacity: 0; transform: translate3d(0, 38px, 0); }
+  to { opacity: 1; transform: none; }
+}
+.hero-copy > * { animation: svcRise 1.1s var(--ease) both; }
+.hero-copy > .lede { animation-delay: 0.12s; }
+#hero .hero-photo i { background-position: center 45%; }
+
+/* ---------- product chapters ---------- */
+.chap {
+  height: 260svh;
+  z-index: var(--z);
+  color: #fff;
+}
+.chap + .chap,
+.chap + #cta {
+  margin-top: -100svh;
+}
+.chap .pin {
+  border-radius: var(--r) var(--r) 0 0;
+  transform-origin: 50% 40%;
+  will-change: transform;
+}
+.chap .pin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  background: rgba(10, 11, 16, var(--dim, 0));
+}
+#savings .pin { background: #1a2a6c; }
+#loans .pin { background: var(--black); }
+#coops .pin { background: var(--blue); }
+
+.pgrid {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  padding: var(--head) var(--gx) clamp(24px, 5svh, 50px);
+}
+.flip .pgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.flip .pvis { order: -1; justify-self: start; }
+
+.ptext { min-width: 0; }
+.pidx {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0.65;
+  margin-bottom: clamp(0.6rem, 1.8svh, 1rem);
+}
+.ptext h2 {
+  font-size: clamp(1.8rem, min(3.6vw, 6.2svh), 3.4rem);
+  max-width: 12em;
+}
+.psub {
+  margin-top: clamp(0.6rem, 1.8svh, 1rem);
+  font-weight: 600;
+  font-size: clamp(1.08rem, min(1.5vw, 2.8svh), 1.35rem);
+  letter-spacing: -0.01em;
+}
+.pdesc {
+  margin-top: clamp(0.6rem, 1.8svh, 1rem);
+  max-width: 34em;
+  font-size: clamp(1rem, min(1.25vw, 2.4svh), 1.18rem);
+  font-weight: 500;
+  line-height: 1.55;
+  opacity: 0.8;
+}
+.pvis {
+  position: relative;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 620px;
+  height: min(74svh, 660px);
+  min-height: 0;
+}
+.pimg {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #23252d;
+  clip-path: inset(100% 0 0 0 round 24px);
+  will-change: clip-path;
+}
+.pimg > i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6%;
+  height: 112%;
+  will-change: transform;
+}
+.ptag {
+  position: absolute;
+  z-index: 3;
+  top: 18px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.pstats {
+  position: static;
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 22px);
+  margin-top: clamp(16px, 2.2svh, 24px);
+}
+.pstat {
+  border-top: 1px solid rgba(255, 255, 255, 0.45);
+  padding-top: 0.6rem;
+  opacity: 0;
+}
+.pstat strong {
+  display: block;
+  font-size: clamp(1.05rem, 1.35vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.pstat span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.35;
+  opacity: 0.85;
+}
+.rv, .rs { opacity: 0; }
+
+/* ---------- CTA ---------- */
+#cta {
+  height: 100svh;
+  z-index: 5;
+  background: var(--black);
+  color: #fff;
+  text-align: center;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: var(--head) var(--gx) 40px;
+  overflow: hidden;
+}
+.cta-bg { position: absolute; inset: 0; }
+.cta-bg i { position: absolute; left: 0; right: 0; top: -10%; height: 120%; }
+.cta-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(8, 10, 44, 0.72), rgba(8, 10, 44, 0.84));
+}
+.cta-in { position: relative; z-index: 2; }
+#cta h2 { max-width: 12em; margin: 0 auto; }
+#cta .lede { margin-left: auto; margin-right: auto; }
+#cta .btns { justify-content: center; }
+
+main > footer { z-index: 30; }
+
+/* ---------- small / portrait ---------- */
+@media (max-aspect-ratio: 6/5), (max-width: 780px) {
+  .chap { height: auto; }
+  .chap + .chap,
+  .chap + #cta { margin-top: calc(-1 * var(--r)); }
+  .chap > .pin { position: relative; height: auto; }
+  .pgrid,
+  .flip .pgrid {
+    height: auto;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: calc(var(--head) + 16px) var(--gx) clamp(70px, 11svh, 100px);
+  }
+  .pvis,
+  .flip .pvis {
+    order: -1;
+    justify-self: stretch;
+    height: auto;
+    aspect-ratio: auto;
+    width: 100%;
+    max-width: none;
+  }
+  .pimg {
+    flex: none;
+    aspect-ratio: 768 / 1376;
+  }
+  .pimg-landscape { aspect-ratio: 4 / 3; }
+  .pstats { margin-top: 16px; }
+  .pstat strong { font-size: clamp(1rem, 4vw, 1.2rem); }
+  .pstat span { font-size: 0.88rem; }
+  #cta { height: auto; min-height: 100svh; margin-top: calc(-1 * var(--r)); padding-bottom: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > * { animation: none; }
+}

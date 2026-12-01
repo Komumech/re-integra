@@ -791,6 +791,7 @@
   });
   $$("[data-go]").forEach(function (a) {
     a.addEventListener("click", function (e) {
+      if (a.getAttribute("href") !== "#") return;
       e.preventDefault();
       if (menuOpen) toggleMenu(false);
       go(a.dataset.go);
