@@ -34,7 +34,12 @@
 }
 #savings .pin { background: #1a2a6c; }
 #loans .pin { background: var(--black); }
-#coops .pin { background: var(--blue); }
+#investments .pin { background: var(--blue); }
+#lending .pin { background: #183c36; }
+#advisory .pin { background: #7a3d2c; }
+#group-goals .pin { background: #35556a; }
+#ajo .pin { background: #9a5c28; }
+#organizations .pin { background: #263d2b; }
 
 .pgrid {
   height: 100%;
@@ -73,6 +78,22 @@
   font-weight: 500;
   line-height: 1.55;
   opacity: 0.8;
+}
+.pfeatures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: clamp(14px, 2svh, 22px);
+  padding: 0;
+  list-style: none;
+}
+.pfeatures li {
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.25;
 }
 .pvis {
   position: relative;
@@ -207,6 +228,8 @@ main > footer { z-index: 30; }
   .pstats { margin-top: 16px; }
   .pstat strong { font-size: clamp(1rem, 4vw, 1.2rem); }
   .pstat span { font-size: 0.88rem; }
+  .pfeatures { gap: 7px; }
+  .pfeatures li { font-size: 0.8rem; }
   #cta { height: auto; min-height: 100svh; margin-top: calc(-1 * var(--r)); padding-bottom: 80px; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -52,9 +52,9 @@
   var reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
   var smallMQ = matchMedia("(max-aspect-ratio: 6/5), (max-width: 780px)");
 
-  var IDS = ["hero", "savings", "loans", "coops", "cta"],
+  var IDS = ["hero", "savings", "loans", "investments", "lending", "advisory", "group-goals", "ajo", "organizations"],
     /* where "go to section" lands, in viewports past the section's top */
-    LAND = { hero: 0, savings: 0.45, loans: 0.45, coops: 0.45, cta: 0.2 };
+    LAND = { hero: 0, savings: 0.45, loans: 0.45, investments: 0.45, lending: 0.45, advisory: 0.45, "group-goals": 0.45, ajo: 0.45, organizations: 0.45 };
 
   var programmaticScroll = false,
     S = {},
@@ -87,9 +87,6 @@
       cid: 0,
     };
   });
-  var cta = $("#cta"),
-    rs = $$(".rs", cta);
-
   var par = $$("[data-par]").map(function (el) {
     return { el: el, f: parseFloat(el.dataset.par), base: 0 };
   });
@@ -214,15 +211,6 @@
         c.pin.style.transform = "";
         c.pin.style.setProperty("--dim", 0);
       }
-    });
-
-    /* CTA: staggered rise as it slides in */
-    var ct = S.cta.top,
-      cr = reduce ? 1 : seg(y, ct - vh * 0.45, ct + vh * 0.1);
-    rs.forEach(function (el, k) {
-      var q = ease(seg(cr, k * 0.12, 0.6 + k * 0.12));
-      el.style.opacity = q;
-      el.style.transform = "translate3d(0," + (1 - q) * 34 + "px,0)";
     });
 
     /* free-flowing parallax layers */
