@@ -47,8 +47,6 @@
 .reward-points article { grid-template-columns: 56px minmax(0, 1fr); border-color: rgba(23,24,28,.2); }
 .reward-points article > span { color: #0769b2; }
 .reward-note { margin: 20px 0 0 76px; max-width: 38em; font-size: .9rem; line-height: 1.6; opacity: .7; }
-.blog-intro { background: #e6eef1; }
-.blog-intro > .info-wrap > .lede { margin-bottom: clamp(38px, 7svh, 72px); }
 .topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); }
 .topic-grid a { min-height: 290px; display: flex; flex-direction: column; align-items: start; padding: 24px 0 0; border-top: 2px solid #17181c; }
 .topic-grid a > span { color: #0769b2; font-size: .72rem; font-weight: 700; letter-spacing: .1em; }
