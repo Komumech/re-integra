@@ -7,7 +7,7 @@
   --sky: #4da5fd;
   --ink: #17181c;
   --font:
-    "Montserrat", "Helvetica Neue", Arial, system-ui, sans-serif;
+    "Plus Jakarta Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
   --gx: max(clamp(20px, 5vw, 84px), env(safe-area-inset-left, 0px));
   --head: clamp(84px, 12svh, 110px);
   --ease: cubic-bezier(0.7, 0, 0.2, 1);
@@ -88,6 +88,13 @@ h2 {
 }
 .btn:hover {
   transform: translateY(-2px);
+}
+.btn:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
 }
 .btn svg {
   width: 22px;
@@ -1228,6 +1235,28 @@ main {
   height: 100%;
   object-fit: cover;
   object-position: center 15%;
+}
+.savings-promo-card::after {
+  display: none;
+}
+.savings-promo-card img {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 66%;
+  object-fit: contain;
+  object-position: center top;
+  background: #f58213;
+}
+.savings-promo-card > div {
+  position: absolute;
+  inset: auto 22px 24px;
+  z-index: 2;
+  color: #fff;
+}
+.savings-promo-card p {
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  font-weight: 700;
 }
 .scard video {
   background: #d6e4f4;

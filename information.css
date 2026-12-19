@@ -24,6 +24,9 @@
 .text-link { display: inline-flex; gap: .75rem; align-items: center; margin-top: 1.6rem; color: #0769b2; font-weight: 700; }
 .text-link span, .topic-grid b span { transition: transform .2s ease; }
 .text-link:hover span, .topic-grid a:hover b span { transform: translateX(4px); }
+.text-link:focus-visible, .topic-grid a:focus-visible { outline: 3px solid #0769b2; outline-offset: 5px; }
+.topic-grid a { transition: border-color .2s ease, transform .2s ease; }
+.topic-grid a:hover { border-color: #0769b2; transform: translateY(-3px); }
 .how-section, .steps-section { color: #fff; background: #17181c; }
 .step-list { margin-top: clamp(34px, 6svh, 64px); border-top: 1px solid rgba(255,255,255,.25); }
 .step-list article, .reward-points article { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 20px; padding: clamp(22px, 3.2svh, 34px) 0; border-bottom: 1px solid rgba(255,255,255,.25); }
@@ -55,16 +58,45 @@
 .topic-grid b { display: inline-flex; gap: 10px; align-items: center; margin-top: auto; padding-top: 26px; font-size: .9rem; }
 .topic-grid b span { display: inline-block; }
 .menu-follow { margin-top: 14px; }
+.community-page .testimonial-section { color: var(--ink); background: var(--paper); }
+.community-page .section-heading .text-link { color: var(--blue); }
+.community-page .community-story-actions { display: flex; align-items: center; gap: 24px; }
+.community-page .community-story-actions .text-link { margin: 0; white-space: nowrap; }
+.community-page .community-story-track { display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.community-page .community-story-track::-webkit-scrollbar { display: none; }
+.community-page .community-story-track > :last-child { scroll-snap-align: end; }
+.community-page .quote-card { flex: 0 0 clamp(280px, min(31vw, 49svh), 430px); width: clamp(280px, min(31vw, 49svh), 430px); aspect-ratio: 3 / 4; scroll-snap-align: start; }
+.community-page .info-hero::before { background-position: top center; }
+.community-page .event-image img { object-position: top center; }
+.community-page .quote-card > img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; }
+.community-page .savings-promo-card > img { object-fit: contain; background: #fff; }
+.community-page .saver-section { background: #f3f5f8; }
+.community-page .saver-heading { align-items: center; margin-bottom: clamp(24px, 4vw, 42px); }
+.community-page .saver-heading .lede { margin-top: .8rem; }
+.community-page .saver-track { display: flex; align-items: stretch; gap: clamp(14px, 2vw, 24px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 8px 4px 20px; }
+.community-page .saver-track::-webkit-scrollbar { display: none; }
+.community-page .saver-track > :last-child { scroll-snap-align: end; }
+.community-page .saver-card { flex: 0 0 clamp(210px, 23vw, 280px); align-self: flex-start; overflow: hidden; scroll-snap-align: start; border-radius: 14px; background: #fff; box-shadow: 0 12px 32px rgba(13, 30, 45, .12); transition: transform .25s ease, box-shadow .25s ease; }
+.community-page .saver-card:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(13, 30, 45, .18); }
+.community-page .saver-card img { display: block; width: 100%; height: auto; object-fit: contain; }
+.community-page .info-cta { background: var(--blue); }
+.community-page .info-cta .info-kicker { color: rgba(255,255,255,.72); }
+.community-page .info-hero-content { animation: community-hero-in .8s cubic-bezier(.2,.7,.25,1) both; }
+.community-page .hero-index { animation: community-hero-in .8s .18s cubic-bezier(.2,.7,.25,1) both; }
+.community-page .community-reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.25,1); transition-delay: var(--reveal-delay, 0ms); }
+.community-page .community-reveal.is-visible { opacity: 1; transform: none; }
+@keyframes community-hero-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 780px) {
   .info-hero { min-height: min(820px, 92svh); padding-top: calc(var(--head) + 60px); }
   .info-hero::after, .info-cta::after { background: linear-gradient(0deg, rgba(10,11,16,.82), rgba(10,11,16,.08) 80%); }
   .intro-grid, .event-grid, .reward-grid { grid-template-columns: 1fr; gap: 28px; }
   .event-grid .event-image { order: 1; }
   .quote-grid { grid-template-columns: 1fr; }
-  .quote-card { display: grid; grid-template-columns: minmax(110px, .7fr) minmax(0, 1fr); gap: 0 16px; align-items: start; padding: 10px; }
-  .quote-card video { grid-row: span 2; aspect-ratio: 1; }
-  .quote-card blockquote { margin: 8px 0; font-size: .92rem; }
-  .quote-card > p { margin: 0; }
+  .community-page .community-story-actions { align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+  .community-page .community-story-track { width: calc(100% + 2 * var(--gx)); margin-inline: calc(-1 * var(--gx)); padding-inline: var(--gx); scroll-padding-inline: var(--gx); }
+  .community-page .quote-card { flex-basis: min(82vw, 360px); width: min(82vw, 360px); }
+  .community-page .saver-track { width: calc(100% + 2 * var(--gx)); margin-inline: calc(-1 * var(--gx)); padding-inline: var(--gx); scroll-padding-inline: var(--gx); }
+  .community-page .saver-card { flex-basis: min(68vw, 270px); }
   .section-heading { display: block; }
   .section-heading .text-link { margin-top: 18px; }
   .step-list article { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; }
@@ -77,4 +109,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .text-link span, .topic-grid b span { transition: none; }
+  .topic-grid a { transition: none; }
+  .topic-grid a:hover { transform: none; }
+  .community-page .info-hero-content, .community-page .hero-index { animation: none; }
+  .community-page .community-reveal { opacity: 1; transform: none; transition: none; }
+  .community-page .saver-card { transition: none; }
+  .community-page .saver-card:hover { transform: none; }
 }
