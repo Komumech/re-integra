@@ -364,6 +364,16 @@
         video.src = video.dataset.src;
         video.load();
       }
+      var startAt = Number(video.dataset.startAt);
+      if (startAt > 0) {
+        var seekToStart = function () {
+          if (video.dataset.playRequested === "true") {
+            video.currentTime = Math.min(startAt, video.duration || startAt);
+          }
+        };
+        if (video.readyState >= 1) seekToStart();
+        else video.addEventListener("loadedmetadata", seekToStart, { once: true });
+      }
       setStatus("Loading video...", true);
       button.setAttribute("aria-label", pauseLabel);
       video.play().catch(function () {
