@@ -211,8 +211,8 @@
     "#f3f6f8",
     "#e5edf0",
     "#f1eef7",
-    "#f4d6bf",
-    "#c7e0f2",
+    "#dcefe4",
+    "#f5d477",
   ];
   screens.forEach(function (screen, i) {
     var step = document.createElement("div"),
@@ -275,12 +275,27 @@
   });
   mobileCta.append(mobileCtaLink);
   appMobile.append(mobileCta);
+  var posterObserver = "IntersectionObserver" in window
+    ? new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.poster = entry.target.dataset.poster;
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "500px" })
+    : null;
   $$("#storiesTrack video").forEach(function (video) {
     var card = video.closest(".scard"),
       button = $(".story-play", card),
       status = $(".story-video-status", card),
       playLabel = button.getAttribute("aria-label"),
       pauseLabel = playLabel.replace(/^Play /, "Pause ");
+
+    if (video.dataset.poster) {
+      if (posterObserver) posterObserver.observe(video);
+      else video.poster = video.dataset.poster;
+    }
 
     function setStatus(message, loading) {
       status.textContent = message;
@@ -359,6 +374,9 @@
         }
       });
       video.dataset.playRequested = "true";
+      if (video.dataset.poster && !video.poster) {
+        video.poster = video.dataset.poster;
+      }
       if (!video.getAttribute("src")) {
         video.preload = "metadata";
         video.src = video.dataset.src;

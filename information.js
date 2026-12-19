@@ -80,12 +80,27 @@
     var communityStoryTrack = communityPage.querySelector(".community-story-track");
     if (communityStoryTrack) {
       var communityVideos = communityStoryTrack.querySelectorAll("video");
+      var posterObserver = "IntersectionObserver" in window
+        ? new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.poster = entry.target.dataset.poster;
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { rootMargin: "500px" })
+        : null;
       communityVideos.forEach(function (video) {
         var card = video.closest(".quote-card");
         var button = card.querySelector(".story-play");
         var status = card.querySelector(".story-video-status");
         var playLabel = button.getAttribute("aria-label");
         var pauseLabel = playLabel.replace(/^Play /, "Pause ");
+
+        if (video.dataset.poster) {
+          if (posterObserver) posterObserver.observe(video);
+          else video.poster = video.dataset.poster;
+        }
 
         function setStatus(message, loading) {
           status.textContent = message;
@@ -146,6 +161,9 @@
             }
           });
           video.dataset.playRequested = "true";
+          if (video.dataset.poster && !video.poster) {
+            video.poster = video.dataset.poster;
+          }
           if (!video.getAttribute("src")) {
             video.preload = "metadata";
             video.src = video.dataset.src;
