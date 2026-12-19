@@ -211,8 +211,8 @@
     "#f3f6f8",
     "#e5edf0",
     "#f1eef7",
-    "#eef2e1",
-    "#e6f2ed",
+    "#f4d6bf",
+    "#c7e0f2",
   ];
   screens.forEach(function (screen, i) {
     var step = document.createElement("div"),
@@ -372,7 +372,7 @@
       });
     });
   });
-  var BG = ["#F27B18", "#D8C5E4", "#E3FF6A", "#C9DFE9", "#BFE6D4"].map(
+  var BG = ["#F27B18", "#D8C5E4", "#E3FF6A", "#F4D6BF", "#C7E0F2"].map(
     function (h) {
       return [1, 3, 5].map(function (q) {
         return parseInt(h.substr(q, 2), 16);
