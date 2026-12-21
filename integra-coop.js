@@ -162,10 +162,12 @@
     cuOn = false;
   function setCount(f) {
     cs.forEach(function (el) {
+      var decimals = Number(el.dataset.decimals || 0);
+      var value = decimals
+        ? (+el.dataset.count * f).toFixed(decimals)
+        : String(Math.round(+el.dataset.count * f));
       el.textContent =
-        (el.dataset.pre || "") +
-        Math.round(+el.dataset.count * f) +
-        (el.dataset.suf || "");
+        (el.dataset.pre || "") + value + (el.dataset.suf || "");
     });
   }
   function runCount() {
