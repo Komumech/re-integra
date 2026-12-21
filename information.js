@@ -204,10 +204,11 @@
         });
       });
     }
+  }
 
-    var saverTrack = communityPage.querySelector(".saver-track");
-    if (saverTrack) {
-      communityPage.querySelectorAll("[data-saver-direction]").forEach(function (button) {
+  var saverTrack = document.querySelector(".saver-track");
+  if (saverTrack) {
+      document.querySelectorAll("[data-saver-direction]").forEach(function (button) {
         button.addEventListener("click", function () {
           var card = saverTrack.querySelector(".saver-card");
           if (!card) return;
@@ -219,7 +220,6 @@
           });
         });
       });
-    }
   }
 
   document.addEventListener("keydown", function (event) {
